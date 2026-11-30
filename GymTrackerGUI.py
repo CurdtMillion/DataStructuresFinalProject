@@ -1,11 +1,14 @@
 import tkinter as tk
 from tkinter import messagebox
+from Equipment import Equipment
+from EquipmentHashTable import EquipmentHashTable
 
 class GymTrackerGUI:
     """Main window for the repair tracker."""
 
     def __init__(self, root):
         self.root = root
+        self.equipment_table = EquipmentHashTable()
         self.root.title("Gym Equipment Repair Tracker")
         self.root.geometry("650x800")
         self.root.configure(
@@ -231,10 +234,23 @@ class GymTrackerGUI:
             )
             return
 
+        equipment = Equipment(equipment_id, name, location)
+
+        if not self.equipment_table.insert(equipment):
+            messagebox.showerror(
+                "Duplicate Equipment ID",
+                "Equipment with this ID already exists."
+            )
+            return
+
         messagebox.showinfo(
-            "Input Valid",
-            "Equipment information correct, add function next sprint!"
+            "Equipment Added",
+            f"{name} was added successfully."
         )
+
+        self.equipment_id_entry.delete(0, tk.END)
+        self.equipment_name_entry.delete(0, tk.END)
+        self.equipment_location_entry.delete(0, tk.END)
 
     def validate_lookup(self):
         """Make sure equipment ID is correct."""
