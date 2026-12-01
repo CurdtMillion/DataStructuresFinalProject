@@ -279,8 +279,21 @@ class GymTrackerGUI:
             )
             return
 
+         # Search the hash table using the validated equipment ID.
+        equipment = self.equipment_table.lookup(equipment_id)
+
+        if equipment is None:
+            self.lookup_result_label.config(
+                text="Equipment not found."
+            )
+            return
+
         self.lookup_result_label.config(
-            text="Valid equipment ID. Full funtionality in sprint 3."
+            text=(
+                f"ID: {equipment.equipment_id}\n"
+                f"Name: {equipment.name}\n"
+                f"Location: {equipment.location}"
+            )
         )
 
     def validate_repair(self):
