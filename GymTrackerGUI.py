@@ -206,6 +206,15 @@ class GymTrackerGUI:
         repair_button.grid(
             row=2, column=0, columnspan=2, pady=(10, 5)
         )
+        complete_button = tk.Button(
+            repair_frame,
+            text="Complete Next Repair",
+            width=22,
+            command=self.complete_repair
+        )
+        complete_button.grid(
+            row=3, column=1, sticky="e", pady=(5, 5)
+        )
 
     def validate_equipment(self):
         """Check equipment fields prior to adding."""
@@ -349,6 +358,26 @@ class GymTrackerGUI:
 
         self.repair_id_entry.delete(0, tk.END)
         self.repair_description_text.delete("1.0", tk.END)
+
+    def complete_repair(self):
+        """Removes oldest repair and shows details."""
+        request = self.repair_queue.dequeue()
+
+        if request is None:
+            messagebox.showinfo(
+                "No Pending Repairs",
+                "There are no repairs needed at this time."
+            )
+            return
+
+        equipment = self.equipment_table.lookup(request.equipment_id)
+
+        messagebox.showinfo(
+            "Repair Completed",
+            f"Equipment: {equipment.name}\n"
+            f"ID: {request.equipment_id}\n"
+            f"Issue: {request.description}"
+        )
 
     #def preview_action(self):
      #   """Make sure button works."""
