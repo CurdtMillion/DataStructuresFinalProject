@@ -2,6 +2,8 @@ import tkinter as tk
 from tkinter import messagebox
 from Equipment import Equipment
 from EquipmentHashTable import EquipmentHashTable
+from RepairRequest import RepairRequest
+from RepairQueue import RepairQueue
 
 class GymTrackerGUI:
     """Main window for the repair tracker."""
@@ -9,6 +11,7 @@ class GymTrackerGUI:
     def __init__(self, root):
         self.root = root
         self.equipment_table = EquipmentHashTable()
+        self.repair_queue = RepairQueue()
         self.root.title("Gym Equipment Repair Tracker")
         self.root.geometry("650x800")
         self.root.configure(
@@ -327,10 +330,25 @@ class GymTrackerGUI:
             )
             return
 
+        equipment = self.equipment_table.lookup(equipment_id)
+
+        if equipment is None:
+            messagebox.showerror(
+                "Equipment Not Found",
+                "Please add this equipment before requesting a repair."
+            )
+            return
+
+        request = RepairRequest(equipment_id, description)
+        self.repair_queue.enqueue(request)
+
         messagebox.showinfo(
-            "Input Valid",
-            "Repair information is valid. Functionality in sprint 3."
+            "Repair Requested",
+            f"Repair request added for {equipment.name}."
         )
+
+        self.repair_id_entry.delete(0, tk.END)
+        self.repair_description_text.delete("1.0", tk.END)
 
     #def preview_action(self):
      #   """Make sure button works."""
