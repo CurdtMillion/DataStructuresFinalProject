@@ -32,3 +32,13 @@ class EquipmentHashTable:
                 return equipment
 
         return None
+
+    def get_all_equipment(self):
+        """Returns a list of all equipment in hash table."""
+        equipment_list = []
+
+        for bucket in self.table:
+            for equipment in bucket:
+                equipment_list.append(equipment)
+
+        return equipment_list
