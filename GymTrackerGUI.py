@@ -158,7 +158,7 @@ class GymTrackerGUI:
             command=self.validate_lookup
         )
         lookup_button.grid(
-            row=2, column=0, columnspan=2, pady=(10, 5)
+            row=2, column=0, sticky="w", pady=(10, 5)
         )
 
         view_button = tk.Button(
@@ -168,7 +168,7 @@ class GymTrackerGUI:
             command=self.show_equipment
         )
         view_button.grid(
-            row=3, column=1, sticky="e", pady=(5, 5)
+            row=2, column=1, sticky="e", pady=(10, 5)
         )
 
     def create_repair_form(self):
@@ -216,7 +216,7 @@ class GymTrackerGUI:
             command=self.validate_repair
         )
         repair_button.grid(
-            row=2, column=0, columnspan=2, pady=(10, 5)
+            row=2, column=0, sticky="w", pady=(10, 5)
         )
         complete_button = tk.Button(
             repair_frame,
@@ -225,7 +225,7 @@ class GymTrackerGUI:
             command=self.complete_repair
         )
         complete_button.grid(
-            row=3, column=1, sticky="e", pady=(5, 5)
+            row=2, column=1, sticky="e", pady=(10, 5)
         )
 
     def validate_equipment(self):
