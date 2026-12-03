@@ -4,6 +4,8 @@ from Equipment import Equipment
 from EquipmentHashTable import EquipmentHashTable
 from RepairRequest import RepairRequest
 from RepairQueue import RepairQueue
+from EquipmentSorter import insertion_sort
+from tkinter.scrolledtext import ScrolledText
 
 class GymTrackerGUI:
     """Main window for the repair tracker."""
@@ -157,6 +159,16 @@ class GymTrackerGUI:
         )
         lookup_button.grid(
             row=2, column=0, columnspan=2, pady=(10, 5)
+        )
+
+        view_button = tk.Button(
+            lookup_frame,
+            text="View All Equipment",
+            width=22,
+            command=self.show_equipment
+        )
+        view_button.grid(
+            row=3, column=1, sticky="e", pady=(5, 5)
         )
 
     def create_repair_form(self):
@@ -384,6 +396,57 @@ class GymTrackerGUI:
       #  messagebox.showinfo(
        #     "Button has been clicked, bro!"
         #)
+
+    def show_equipment(self):
+        """Displays all equipment sorted by ID."""
+        equipment_list = self.equipment_table.get_all_equipment()
+        insertion_sort(equipment_list)
+
+        if len(equipment_list) == 0:
+            messagebox.showinfo(
+                "No Equipment",
+                "No equipment has been added yet."
+            )
+            return
+
+        equipment_window = tk.Toplevel(self.root)
+        equipment_window.title("Equipment List")
+        equipment_window.geometry("600x400")
+        equipment_window.configure(bg="#20242b")
+
+        heading = tk.Label(
+            equipment_window,
+            text="Equipment by ID",
+            font=("Arial", 16, "bold"),
+            bg="#20242b",
+            fg="#f3f1ed"
+        )
+        heading.pack(pady=15)
+
+
+        equipment_text = ScrolledText(
+            equipment_window,
+            width=60,
+            height=15,
+            font=("Arial", 10),
+            bg="#f3f1ed",
+            fg="#252a32",
+            wrap="word"
+        )
+        equipment_text.pack(
+            padx=20, pady=(0, 20), fill="both", expand=True
+        )
+
+        for equipment in equipment_list:
+            equipment_text.insert(
+                tk.END,
+                f"ID: {equipment.equipment_id}\n"
+                f"Name: {equipment.name}\n"
+                f"Location: {equipment.location}\n\n"
+            )
+
+    
+        equipment_text.configure(state="disabled")
 
 if __name__ == "__main__":
     root = tk.Tk()
