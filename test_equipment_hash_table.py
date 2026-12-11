@@ -30,7 +30,6 @@ class TestEquipmentHashTable(unittest.TestCase):
 
     def test_collision(self):
         """Check for collisions in bucket."""
-        # Both IDs will hash to bucket 1.
         first = Equipment(101, "Treadmill", "Cardio area")
         second = Equipment(111, "Leg press", "Weight room")
 
@@ -44,6 +43,27 @@ class TestEquipmentHashTable(unittest.TestCase):
         """Check for a missing ID."""
         self.table.insert(Equipment(101, "Treadmill", "Cardio area"))
         self.assertIsNone(self.table.lookup(121))
+
+    def test_get_all_equipment_empty(self):
+        """An empty table should return an empty list."""
+        self.assertEqual(self.table.get_all_equipment(), [])
+
+    def test_get_all_equipment(self):
+        """Collects equipment from different and shared buckets."""
+        first = Equipment(101, "Treadmill", "Cardio area")
+        second = Equipment(111, "Leg press", "Weight room")
+        third = Equipment(102, "Bike", "Cardio area")
+
+        self.table.insert(first)
+        self.table.insert(second)
+        self.table.insert(third)
+
+        equipment_list = self.table.get_all_equipment()
+
+        self.assertCountEqual(
+            equipment_list,
+            [first, second, third]
+        )
 
 
 if __name__ == "__main__":
